@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draze8 Web — اصمم مواقع ومتاجر إلكترونية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+<style>
+:root{
+  --blue:#0d6efd;
+  --blue-2:#0aa5ff;
+  --white:#ffffff;
+  --muted:#6b7280;
+  --card-radius:14px;
+}
+*{
+  box-sizing:border-box
+}
+body{
+  font-family: 'Cairo', system-ui, sans-serif;
+  margin:0;
+  background: linear-gradient(180deg,#f7fbff 0%, #ffffff 100%);
+  color:#0b1220;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+header{
+  padding:28px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  max-width:1100px;
+  margin:12px auto;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.logo{
+  width:64px;
+  height:64px;
+  border-radius:12px;
+  background:linear-gradient(135deg,var(--blue),var(--blue-2));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  font-weight:700;
+  font-size:20px;
+  box-shadow:0 6px 18px rgba(10,165,255,0.18);
+}
+.brand h1{
+  margin:0;
+  font-size:18px;
+}
+.brand p{
+  margin:0;
+  font-size:12px;
+  color:var(--muted)
+}
+
+nav{
+  display:flex;
+  gap:12px;
+  align-items:center
+}
+nav a{
+  background:transparent;
+  border:1px solid rgba(13,110,253,0.08);
+  padding:8px 12px;
+  border-radius:10px;
+  text-decoration:none;
+  color:var(--blue);
+  font-weight:600;
+  transition:all 0.3s ease
+}
+nav a:hover{
+  background:var(--blue);
+  color:white;
+  transform:scale(1.05)
+}
+
+.hero{
+  max-width:1100px;
+  margin:10px auto 40px;
+  padding:28px;
+  display:grid;
+  grid-template-columns:1fr 420px;
+  gap:24px;
+  align-items:center;
+}
+.hero-card{
+  background:var(--white);
+  border-radius:var(--card-radius);
+  padding:28px;
+  box-shadow:0 6px 24px rgba(13,110,253,0.06);
+  transition:all 0.3s ease;
+}
+.hero-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 12px 28px rgba(13,110,253,0.12);
+}
+.hero h2{
+  margin:0 0 10px;
+  font-size:26px;
+  color:var(--blue);
+}
+.hero p{
+  margin:0 0 18px;
+  color:var(--muted);
+  line-height:1.7;
+}
+.cta{
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+.btn-primary{
+  background:var(--blue);
+  color:white;
+  padding:10px 16px;
+  border-radius:10px;
+  border:none;
+  cursor:pointer;
+  font-weight:700;
+  transition:all 0.3s ease;
+}
+.btn-primary:hover{
+  background:var(--blue-2);
+  transform:scale(1.05);
+}
+.btn-ghost{
+  background:transparent;
+  border:1px solid rgba(13,110,253,0.12);
+  padding:10px 14px;
+  border-radius:10px;
+  color:var(--blue);
+  cursor:pointer;
+  transition:all 0.3s ease;
+}
+.btn-ghost:hover{
+  background:var(--blue-2);
+  color:white;
+  transform:scale(1.05);
+}
+
+.about{
+  max-width:1100px;
+  margin:30px auto;
+  padding:0 20px;
+  display:grid;
+  grid-template-columns:1fr 360px;
+  gap:20px;
+  align-items:start;
+}
+.card{
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 6px 18px rgba(11,22,34,0.04);
+  transition:all 0.3s ease;
+}
+.card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 12px 28px rgba(11,22,34,0.08);
+}
+.skills-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.skill{
+  background:linear-gradient(90deg,#eef8ff,#f7fbff);
+  padding:8px 12px;
+  border-radius:999px;
+  font-weight:600;
+  color:var(--blue);
+}
+
+.projects{
+  max-width:1100px;
+  margin:30px auto;
+  padding:0 20px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+.project{
+  background:linear-gradient(180deg,#fff,#f9fbff);
+  border-radius:12px;
+  padding:14px;
+  min-height:160px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  transition:all 0.3s ease;
+}
+.project:hover{
+  transform:translateY(-5px);
+  box-shadow:0 12px 28px rgba(10,165,255,0.1);
+}
+.project img{
+  width:100%;
+  border-radius:10px;
+  background:#eee;
+}
+.project h3{
+  margin:8px 0 4px;
+}
+.project p{
+  margin:0;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.testimonials{
+  max-width:1100px;
+  margin:30px auto;
+  padding:0 20px;
+}
+.test-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+.review{
+  background:#fff;
+  border-radius:12px;
+  padding:16px;
+  box-shadow:0 6px 24px rgba(10,165,255,0.05);
+  transition:all 0.3s ease;
+}
+.review:hover{
+  transform:translateY(-5px);
+  box-shadow:0 12px 28px rgba(10,165,255,0.12);
+}
+.quote{
+  font-size:14px;
+  color:#0b1220;
+}
+.author{
+  margin-top:10px;
+  font-weight:700;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.contact{
+  max-width:1100px;
+  margin:30px auto;
+  padding:20px;
+}
+.contact .card{
+  display:flex;
+  gap:18px;
+  align-items:center;
+  justify-content:space-between;
+  transition:all 0.3s ease;
+}
+.contact .card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 12px 28px rgba(10,165,255,0.1);
+}
+
+footer{
+  max-width:1100px;
+  margin:40px auto;
+  padding:20px;
+  color:var(--muted);
+  text-align:center;
+}
+
+@media (max-width:1000px){
+  .hero{
+    grid-template-columns:1fr;
+  }
+  .about{
+    grid-template-columns:1fr;
+  }
+  .grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+  .test-grid{
+    grid-template-columns:repeat(1,1fr);
+  }
+}
+@media (max-width:520px){
+  nav{
+    display:none;
+  }
+  .grid{
+    grid-template-columns:1fr;
+  }
+}
+
+.muted{
+  color:var(--muted);
+}
+.center{
+  display:flex;
+  align-items:center;
+  justify-content:center
+}
+
+</style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">D8</div>
+      <div>
+        <h1>Draze8 Web</h1>
+        <p>اصمم مواقع ومتاجر إلكترونية احترافية</p>
+      </div>
+    </div>
+    <nav>
+      <a href="#about">عنّي</a>
+      <a href="#projects">مشاريعي</a>
+      <a href="#testimonials">تقييمات</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+  </header>
+    <!-- HERO -->  
+  <section class="hero">
+    <div class="hero-card" data-aos="fade-up">
+      <h2>أصمم مواقع ومتاجر إلكترونية احترافية</h2>
+      <p>أنا مطور ويب أساعد المشاريع الصغيرة والتجار على الانتقال إلى الإنترنت وبيع منتجاتهم بطريقة بسيطة واحترافية.</p>
+      <div class="cta">
+        <button class="btn-primary" onclick="openMessenger()"><i class="fa-brands fa-facebook-messenger"></i>&nbsp; تواصل معي على فيسبوك</button>
+        <button class="btn-ghost" onclick="downloadCV()"><i class="fa-solid fa-download"></i>&nbsp; تحميل نبذة سريعة</button>
+      </div>
+      <div style="margin-top:18px;" class="muted">ساعات العمل: 9 صباحًا — 8 مساءً (قابل للاتفاق)</div>
+    </div>
+
+    <div class="card center" data-aos="fade-left">
+        <!-- Lottie animated character -->
+      <lottie-player src="https://assets2.lottiefiles.com/packages/lf20_jcikwtux.json" background="transparent"  speed="1"  style="width:320px; height:320px;"  loop  autoplay></lottie-player>
+    </div>
+  </section>
+    <!-- ABOUT & SKILLS -->
+  <section id="about" class="about">
+    <div class="card" data-aos="fade-right">
+      <h3>مرحبًا — أنا مطور ويب</h3>
+      <p class="muted">أمتلك خبرة في تصميم واجهات احترافية ومتاجر إلكترونية تعمل بسرعة وتدعم طرق دفع بسيطة. أعمل على تحويل أفكارك إلى موقع يبيع.</p>
+      <h4 style="margin-top:16px">مهاراتي</h4>
+      <div class="skills-list" style="margin-top:8px">
+        <div class="skill">HTML</div>
+        <div class="skill">CSS</div>
+        <div class="skill">JavaScript</div>
+        <div class="skill">PHP</div>
+        <div class="skill">MySQL</div>
+        <div class="skill">Bootstrap</div>
+      </div>
+
+      <h4 style="margin-top:16px">القيم التي أعمل بها</h4>
+      <ul style="margin-top:8px;color:var(--muted)">
+        <li>التسليم في الموعد المحدد</li>
+        <li>دعم ما بعد التسليم</li>
+        <li>تصميم يركز على تجربة المستخدم</li>
+      </ul>
+    </div>
+
+    <div class="card center" data-aos="fade-left" style="flex-direction:column;gap:12px">
+      <h4>إحصائيات سريعة</h4>
+      <div style="display:flex;gap:10px;align-items:center">
+        <div style="text-align:center">
+          <div style="font-size:22px;font-weight:700;color:var(--blue)">12+</div>
+          <div class="muted">مشروعًا منفذ</div>
+        </div>
+        <div style="text-align:center">
+          <div style="font-size:22px;font-weight:700;color:var(--blue)">98%</div>
+          <div class="muted">رضا العملاء</div>
+        </div>
+        <div style="text-align:center">
+          <div style="font-size:22px;font-weight:700;color:var(--blue)">24/7</div>
+          <div class="muted">دعم سريع</div>
+        </div>
+      </div>
+    </div>
+  </section>  
+         <!-- PROJECTS -->  
+  <section id="projects" class="projects" data-aos="fade-up">
+    <h3 style="margin-bottom:12px">مشاريعي</h3>
+    <div class="grid">
+      <div class="project">
+        <div>
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='360'><rect width='100%' height='100%' fill='%23eaf6ff'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%23006bb3' font-size='28'>متجر ملابس تجريبي</text></svg>" alt="project">
+          <h3>متجر ملابس</h3>
+          <p>متجر بسيط وسهل الاستخدام لعرض المنتجات والدفع الإلكتروني.</p>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-start;margin-top:8px">
+          <a class="btn-ghost" href="#">معاينة</a>
+          <a class="btn-ghost" href="#">تفاصيل</a>
+        </div>
+      </div>
+
+      <div class="project">
+        <div>
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='360'><rect width='100%' height='100%' fill='%23fff7ea'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%23b36b00' font-size='28'>موقع خدمة تعليمية</text></svg>" alt="project">
+          <h3>موقع تعليمي</h3>
+          <p>صفحات للدورات، نظام تسجيل، وعرض الدورات بطريقة جذابة.</p>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-start;margin-top:8px">
+          <a class="btn-ghost" href="#">معاينة</a>
+          <a class="btn-ghost" href="#">تفاصيل</a>
+        </div>
+      </div>
+
+      <div class="project">
+        <div>
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='360'><rect width='100%' height='100%' fill='%23f3f7ff'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%230050a6' font-size='28'>صفحة شخصية</text></svg>" alt="project">
+          <h3>صفحة شخصية</h3>
+          <p>سيرة ذاتية إلكترونية تعرض خدماتك ومشاريعك بطريقة منظمة.</p>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-start;margin-top:8px">
+          <a class="btn-ghost" href="#">معاينة</a>
+          <a class="btn-ghost" href="#">تفاصيل</a>
+        </div>
+      </div>
+    </div>
+  </section>
+             <!-- TESTIMONIALS --> 
+  <section id="testimonials" class="testimonials" data-aos="fade-up">
+      <h3 style="margin-bottom:12px">تقييمات العملاء</h3>
+      <div class="test-grid">
+        <div class="review">
+          <div class="quote">"سليم أنجز متجري بسرعة ومظهر احترافي. أنصح بالتعامل معه."</div>
+          <div class="author">— أحمد (تاجر ملابس)</div>
+        </div>
+
+        <div class="review">
+          <div class="quote">"خدمة ممتازة وسرعة في الرد. الموقع زاد مبيعاتنا."</div>
+          <div class="author">— مريم (مستقلة)</div>
+        </div>
+
+        <div class="review">
+          <div class="quote">"تصميم واضح وسهل الاستخدام، وساعدنا في إعداد طرق الدفع."</div>
+          <div class="author">— سفيان (مؤسسة صغيرة)</div>
+        </div>
+      </div>
+  </section>
+    <!-- CONTACT -->  
+  <section id="contact" class="contact" data-aos="fade-up">
+    <div class="card">
+      <div>
+        <h3>هل تريد موقعًا لمشروعك؟</h3>
+        <p class="muted">اضغط للتواصل معي مباشرة على فيسبوك ماسنجر، سأرد خلال ساعات العمل.</p>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <button class="btn-primary" onclick="openMessenger()"><i class="fa-brands fa-facebook-messenger"></i>&nbsp; تواصل عبر فيسبوك</button>
+      <!--<a class="btn-ghost" href="mailto:youremail@example.com">أرسل بريدًا</a>-->
+      </div>
+    </div>
+  </section>
+  <footer>
+    © <span id="year"></span> Draze8 Web — جميع الحقوق محفوظة
+  </footer>
+    <!-- Scripts -->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script>
+    AOS.init({duration:700, once:true});
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function openMessenger(){
+      // ضع اسم مستخدم الماسنجر الخاص بك هنا قبل النشر
+      const messenger = 'https://web.facebook.com/profile.php?id=100091544718735';
+      window.open(messenger, '_blank');
+    }
+
+    function downloadCV(){
+      // يمكنك استبدال هذا بملف حقيقي أو رابط
+      const data =` سيرة ذاتية - Draze8 Web\n\nمطور ويب مختص بإنشاء متاجر ومواقع.`;
+      const blob = new Blob([data], {type: 'text/plain'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'Draze8-bio.txt';
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    /* Small interactive tweaks: open project preview (placeholder)
+    document.querySelectorAll('.project .btn-ghost').forEach((btn,i)=>{
+      btn.addEventListener('click', e=>{
+        e.preventDefault();
+        alert('معاينة مشروع تجريبي #'+(i+1)+' (استبدلها برابط حقيقي لاحقًا)');
+      })
+    })*/
+  </script>
+</body>
+</html>
